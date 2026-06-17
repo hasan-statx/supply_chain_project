@@ -1,0 +1,26 @@
+product_id,product_name,warehouse,avg_weekly_demand,demand_std_weekly,lead_time_weeks,EOQ_units,safety_stock_units,reorder_point_units,unit_price_bdt,lost_revenue_test_bdt
+P002,Steel Rod 12mm,Dhaka-Central,374.3,49.5,1.43,474,97,632,1200,336000
+P002,Steel Rod 12mm,Chittagong,295.5,34.2,1.43,421,67,489,1200,147600
+P001,Cement Bag 50kg,Rajshahi,404.2,79.7,1.0,468,131,535,480,140160
+P001,Cement Bag 50kg,Khulna,333.2,49.5,1.0,425,81,415,480,124320
+P002,Steel Rod 12mm,Sylhet,197.3,35.5,1.43,344,70,352,1200,108000
+P002,Steel Rod 12mm,Rajshahi,223.0,33.2,1.43,366,65,384,1200,104400
+P001,Cement Bag 50kg,Chittagong,483.8,71.9,1.0,512,118,602,480,86400
+P003,Paint (Interior 4L),Dhaka-Central,179.4,37.6,0.71,297,52,180,650,81250
+P003,Paint (Interior 4L),Sylhet,106.8,21.3,0.71,229,30,106,650,78650
+P002,Steel Rod 12mm,Khulna,172.5,29.0,1.43,322,57,303,1200,76800
+P005,PVC Pipe 1inch,Sylhet,238.4,21.8,0.86,389,33,237,180,47700
+P005,PVC Pipe 1inch,Dhaka-Central,425.8,74.8,0.86,521,114,479,180,39060
+P003,Paint (Interior 4L),Chittagong,146.1,15.9,0.71,268,22,126,650,37050
+P005,PVC Pipe 1inch,Rajshahi,232.7,37.4,0.86,385,57,256,180,31860
+P005,PVC Pipe 1inch,Khulna,206.8,29.2,0.86,363,44,222,180,27540
+P004,Ceramic Tile (sqft),Dhaka-Central,906.7,99.4,1.14,809,175,1211,55,21065
+P004,Ceramic Tile (sqft),Sylhet,490.8,74.8,1.14,595,132,692,55,19140
+P004,Ceramic Tile (sqft),Chittagong,737.6,70.2,1.14,729,123,966,55,17050
+P004,Ceramic Tile (sqft),Rajshahi,525.4,70.5,1.14,616,124,725,55,11550
+P004,Ceramic Tile (sqft),Khulna,479.4,76.0,1.14,588,134,682,55,9075
+P001,Cement Bag 50kg,Sylhet,356.4,43.2,1.0,439,71,427,480,0
+P001,Cement Bag 50kg,Dhaka-Central,607.8,80.2,1.0,573,132,740,480,0
+P003,Paint (Interior 4L),Khulna,94.0,15.6,0.71,215,22,89,650,0
+P003,Paint (Interior 4L),Rajshahi,106.5,13.9,0.71,229,19,95,650,0
+P005,PVC Pipe 1inch,Chittagong,328.2,39.0,0.86,457,59,341,180,0

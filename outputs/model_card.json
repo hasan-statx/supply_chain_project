@@ -1,0 +1,69 @@
+{
+  "model_name": "Supply Chain Demand Forecaster \u2014 GradientBoosting",
+  "version": "1.0.0",
+  "date_trained": "2026-06-16",
+  "owner": "Hasan Mahmud Sujan",
+  "objective": "Predict weekly product demand per warehouse to drive inventory replenishment decisions",
+  "data_period": "2021-01-11 to 2024-10-07",
+  "target_variable": "demand (weekly units per product-warehouse)",
+  "features_used": [
+    "product_enc",
+    "warehouse_enc",
+    "month",
+    "quarter",
+    "week_of_year",
+    "year",
+    "is_monsoon",
+    "is_peak",
+    "promo_flag",
+    "demand_lag1",
+    "demand_lag2",
+    "demand_lag4",
+    "demand_lag8",
+    "demand_lag12",
+    "demand_roll_mean_4w",
+    "demand_roll_mean_8w",
+    "demand_roll_mean_12w",
+    "demand_roll_std_4w",
+    "demand_roll_std_8w",
+    "demand_roll_std_12w",
+    "unit_price",
+    "lead_time_days",
+    "holding_cost_pct"
+  ],
+  "algorithm": "GradientBoosting",
+  "validation_method": "TimeSeriesSplit (5-fold)",
+  "cv_performance": {
+    "MAE": 36.789,
+    "RMSE": 54.859,
+    "R\u00b2": 0.92
+  },
+  "holdout_performance": {
+    "MAE": 37.5,
+    "RMSE": 52.23,
+    "R2": 0.936
+  },
+  "inventory_method": {
+    "EOQ": "Economic Order Quantity formula (sqrt(2DS/H))",
+    "safety_stock": "z \u00d7 \u03c3_demand \u00d7 \u221alead_time  (z=1.645 for 95% service level)",
+    "reorder_point": "demand_during_lead_time + safety_stock"
+  },
+  "assumptions": [
+    "Demand follows a stationary distribution within each product-warehouse pair",
+    "Lead times are fixed (deterministic)",
+    "Holding cost is a fixed percentage of unit price",
+    "Lost sales fraction estimated at 40% of demand when stockout occurs"
+  ],
+  "limitations": [
+    "Does not model supplier constraints or capacity caps",
+    "Promotions are flagged but not forward-scheduled",
+    "Model requires weekly retraining as new data arrives",
+    "Monsoon/peak seasonality patterns may shift with climate change"
+  ],
+  "retraining_trigger": "MAE drift > 15% vs baseline OR every 8 weeks",
+  "outputs": [
+    "inventory_recommendations.csv \u2014 EOQ, safety stock, reorder point per SKU-location",
+    "pipeline_results.png          \u2014 model diagnostics & business charts",
+    "best_model.pkl                \u2014 serialised model for inference"
+  ]
+}
